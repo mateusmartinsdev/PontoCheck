@@ -1,0 +1,366 @@
+:root {
+    --fundo: #12161c;
+    --painel: #1e252e;
+    --texto: #e2e8f0;
+    --texto-secundario: #a0aec0;
+    --principal: #93b4dc;
+    --borda: #394553;
+    --sucesso: #91c9ac;
+    --aviso: #dfbd87;
+    --erro: #d99a9a;
+
+    color-scheme: dark;
+}
+
+body.tema-claro {
+    --fundo: #dedfe2;
+    --painel: #ebedef;
+    --texto: #30343b;
+    --texto-secundario: #626872;
+    --principal: #535e70;
+    --borda: #b8bec7;
+    --sucesso: #37654c;
+    --aviso: #805a25;
+    --erro: #a34444;
+
+    color-scheme: light;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    line-height: 1.5;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px 16px;
+}
+
+.cabecalho {
+    position: relative;
+    text-align: center;
+    padding: 48px 0 24px;
+}
+
+.cabecalho h1 {
+    color: var(--principal);
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.cabecalho p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+#alternarTema {
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    width: 44px;
+    height: 44px;
+
+    background-color: var(--painel);
+    color: var(--principal);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.seletor-modos {
+    display: flex;
+    gap: 6px;
+    padding: 5px;
+    margin-bottom: 20px;
+
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+}
+
+.modo {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 6px;
+
+    background-color: transparent;
+    color: var(--texto-secundario);
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.modo.ativo {
+    background-color: var(--borda);
+    color: var(--texto);
+}
+
+.calculadora {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+
+    padding: 20px;
+}
+
+.calculadora label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--texto);
+}
+
+.calculadora input:not([type="checkbox"]),
+.calculadora select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px;
+
+    background-color: var(--fundo);
+    color: var(--texto);
+
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 16px;
+}
+
+.calculadora input::placeholder {
+    color: var(--texto-secundario);
+    opacity: 1;
+}
+
+.calculadora input:focus,
+.calculadora select:focus {
+    outline: 2px solid var(--principal);
+    outline-offset: 2px;
+}
+
+#campoIntervaloPersonalizado {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.campo-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-top: 6px;
+}
+
+.campo-checkbox input {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    accent-color: var(--principal);
+    cursor: pointer;
+}
+
+.campo-checkbox label {
+    cursor: pointer;
+}
+
+.acoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.acoes button {
+    min-height: 48px;
+    padding: 12px;
+
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+#calcular {
+    flex: 2;
+
+    background-color: var(--principal);
+    color: var(--fundo);
+    border: 1px solid transparent;
+}
+
+body.tema-claro #calcular {
+    color: #ffffff;
+}
+
+#limpar {
+    flex: 1;
+
+    background-color: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+}
+
+.acoes button:active {
+    opacity: 0.75;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--principal);
+    outline-offset: 3px;
+}
+
+.resultado {
+    margin-top: 20px;
+    padding: 20px;
+
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+}
+
+.resultado h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+#conteudoResultado {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resultado-principal {
+    text-align: center;
+    padding: 12px 0;
+}
+
+.resultado-principal p {
+    color: var(--texto-secundario);
+    font-size: 14px;
+}
+
+.horario-destaque {
+    display: block;
+    color: var(--principal);
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.linha-resultado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 14px;
+}
+
+.linha-resultado span {
+    color: var(--texto-secundario);
+}
+
+.separador {
+    border: none;
+    border-top: 1px solid var(--borda);
+    margin: 4px 0;
+}
+
+.saldo-positivo {
+    color: var(--sucesso);
+}
+
+.saldo-negativo {
+    color: var(--aviso);
+}
+
+.saldo-neutro {
+    color: var(--principal);
+}
+
+.mensagem-erro {
+    color: var(--erro);
+    font-size: 14px;
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 10px;
+
+    background-color: var(--borda);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progresso-preenchimento {
+    width: 0;
+    height: 100%;
+
+    background-color: var(--principal);
+    border-radius: 20px;
+
+    transition: width 0.3s ease;
+}
+
+.progresso-preenchimento.completo {
+    background-color: var(--sucesso);
+}
+
+.rodape {
+    margin-top: 28px;
+    padding: 16px 0;
+
+    text-align: center;
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+@media (min-width: 768px) {
+    .container {
+        padding: 40px 24px;
+    }
+
+    .cabecalho h1 {
+        font-size: 36px;
+    }
+
+    .calculadora,
+    .resultado {
+        padding: 24px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .acoes button,
+    .progresso-preenchimento {
+        transition: none;
+    }
+}
