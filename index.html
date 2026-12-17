@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Calcule seu horário de saída e confira sua jornada de trabalho com PontoCheck.">
+
+    <title>PontoCheck</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <main class="container">
+
+        <header class="cabecalho">
+            <button id="alternarTema" type="button" aria-label="Ativar tema claro">
+                ☀️
+            </button>
+
+            <h1>PontoCheck</h1>
+            <p>Calcule sua jornada em segundos.</p>
+        </header>
+
+        <div class="seletor-modos">
+
+            <button id="modoSimples" class="modo ativo" type="button" aria-pressed="true">
+                Simples
+            </button>
+
+            <button id="modoPersonalizado" class="modo" type="button" aria-pressed="false">
+                Personalizado
+            </button>
+        </div>
+
+        <section id="painelSimples" class="calculadora">
+
+            <label for="entradaSimples">Horário de entrada</label>
+            <input type="text" id="entradaSimples" inputmode="numeric" maxlength="5" placeholder="00:00"
+                autocomplete="off">
+
+            <label for="jornadaSimples">Jornada prevista</label>
+            <input type="text" id="jornadaSimples" inputmode="numeric" maxlength="5" placeholder="00:00"
+                autocomplete="off">
+
+            <label for="intervaloSimples">Duração do intervalo</label>
+            <select id="intervaloSimples">
+                <option value="0">Sem intervalo</option>
+                <option value="15">15 minutos</option>
+                <option value="30">30 minutos</option>
+                <option value="45">45 minutos</option>
+                <option value="60" selected>1 hora</option>
+                <option value="90">1 hora e 30 minutos</option>
+                <option value="120">2 horas</option>
+                <option value="personalizado">Personalizado</option>
+            </select>
+
+            <div id="campoIntervaloPersonalizado" hidden>
+                <label for="intervaloPersonalizado">Intervalo em minutos</label>
+                <input type="number" id="intervaloPersonalizado" inputmode="numeric" min="0" max="1439" step="1"
+                    placeholder="Ex: 67">
+            </div>
+
+        </section>
+
+        <section id="painelPersonalizado" class="calculadora" hidden>
+
+            <label for="entradaPersonalizada">Horário de entrada</label>
+            <input type="text" id="entradaPersonalizada" inputmode="numeric" maxlength="5" placeholder="00:00"
+                autocomplete="off">
+
+            <label for="jornadaPersonalizada">Jornada prevista</label>
+            <input type="text" id="jornadaPersonalizada" inputmode="numeric" maxlength="5" placeholder="00:00"
+                autocomplete="off">
+
+            <label for="inicioIntervalo">Saída para o intervalo</label>
+            <input type="text" id="inicioIntervalo" inputmode="numeric" maxlength="5" placeholder="00:00"
+                autocomplete="off">
+
+            <label for="fimIntervalo">Retorno do intervalo</label>
+            <input type="text" id="fimIntervalo" inputmode="numeric" maxlength="5" placeholder="00:00"
+                autocomplete="off">
+
+            <label for="saidaReal">Horário real de saída (opcional)</label>
+            <input type="text" id="saidaReal" inputmode="numeric" maxlength="5" placeholder="00:00" autocomplete="off">
+
+            <div class="campo-checkbox">
+                <input type="checkbox" id="viradaDia">
+                <label for="viradaDia">Jornada atravessa a meia-noite</label>
+            </div>
+
+        </section>
+
+        <div class="acoes">
+
+            <button id="calcular" type="button">
+                Calcular
+            </button>
+
+            <button id="limpar" type="button">
+                Limpar
+            </button>
+
+        </div>
+
+
+        <section id="resultado" class="resultado" aria-live="polite" hidden>
+
+            <h2>Resultado</h2>
+
+            <div id="conteudoResultado"></div>
+
+        </section>
+
+        <footer class="rodape">
+            <p>Desenvolvido por Mateus Martins</p>
+        </footer>
+
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
